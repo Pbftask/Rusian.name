@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Nama Rusia</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    .hasil {
+      margin: 20px 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ff7edb;
+    }
+
+    .input-box {
+      margin: 20px auto;
+      width: 80%;
+      max-width: 300px;
+      background: #2a2a2a;
+      border-radius: 25px;
+      padding: 12px 18px;
+      color: #fff;
+      border: 1px solid #444;
+      outline: none;
+      text-align: center;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .input-box:focus {
+      border-color: #ff7edb;
+      box-shadow: 0 0 8px #ff7edb88;
+    }
+
+    .gender-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .gender-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5a5cff, #9a70ff);
+      border: none;
+      color: white;
+      font-size: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .gender-btn.active {
+      background: linear-gradient(135deg, #ff2db2, #ff7edb);
+      box-shadow: 0 0 12px #ff2db2;
+    }
+
+    .gender-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 12px #9a70ff;
+    }
+
+    .main-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #ff2db2, #ff7edb);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .main-btn:hover:enabled {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff2db2aa;
+    }
+
+    .main-btn:disabled {
+      background: #555;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .copy-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 25px;
+      font-size: 14px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #5a5cff, #9a70ff);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .copy-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px #9a70ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>GENERATOR NAMA RUSIA</h1>
+  <div class="hasil" id="hasil">Hasil: -</div>
+  <button class="copy-btn" id="copyBtn" style="display:none;">Salin Nama</button>
+  <input type="text" id="nama" class="input-box" placeholder="Isi nama anda di sini">
+
+  <div class="gender-container">
+    <button class="gender-btn" data-gender="male">♂</button>
+    <button class="gender-btn" data-gender="female">♀</button>
+    <button class="gender-btn" data-gender="unisex">⚥</button>
+  </div>
+
+  <button class="main-btn" id="generateBtn">Buat nama</button>
+
+  <script>
+    const genderBtns = document.querySelectorAll(".gender-btn");
+    let selectedGender = null;
+
+    const russianNames = {
+      male: ["Иван", "Алексей", "Дмитрий", "Сергей", "Николай", "Михаил", "Владимир", "Алекаил", "ейолай", "Дмиерина", "Александр","Дмитрий","Сергей","Михаил","Николай","Александр","Дмитрий","Иван","Сергей","Михаил","Николай","Андрей","Алексей","Виктор","Олег","Анатолий","Борис","Ярослав","Фёдор","Григорий","Илья","Лев","Павел","Владимир","Евгений","Роман","Станислав","Василий","Аркадий","Геннадий","Кирилл","Максим","Никита","Валентин","Егор","Константин","Леонид","Тимофей","Вячеслав","Эдуард","Артём","Даниил","Савва","Степан","Арсений","Герман","Платон","Матвей","Марк","Денис","Вадим","Всеволод","Владислав","Игнат","Трофим","Захар","Прохор","Афанасий","Климент","Ефим","Яков","Мирон","Лука","Филипп","Агафон","Артемий","Демьян","Тихон","Гавриил","Родион","Савелий","Яким","Нестор","Архип","Валерий","Аким","Самсон","Севастьян","Вениамин","Фаддей","Елисей","Никодим","Емельян","Иосиф","Спиридон","Климентий","Адриан","Корнилий","Моисей","Христофор","Всеслав","Игнатий","Демид","Афоня","Аркаша","Алёша","Глеб","Ян","Серафим","Онуфрий","Фрол","Прохор","Наум","Степан","Руслан",],
+      female: ["Анна", "Екатерина", "Ольга", "Наталья", "Татьяна", "Мария", "Ирина","Анастасия","Екатерина","Мария","Ольга","Татьяна","Наталья","Елена","Светлана","Ирина","Людмила","Алёна","Дарья","Полина","Ксения","Валентина","Анна","Виктория","Лариса","Зинаида","Галина","Надежда","Марина","Юлия","София","Вероника","Алиса","Варвара","Вера","Агата","Елизавета","Евгения","Арина","Нина","Оксана","Зоя","Валерия","Яна","Виталина","Алина","Алла","Раиса","Александра","Стефания","Доминика","Милена","Василиса","Авдотья","Пелагея","Таисия","Ефросинья","Анфиса","Прасковья","Капитолина","Мирослава","Есения","Карина","Камилла","Инна","Ульяна","Лидия","Христина","Сусанна","Агриппина","Богдана","Анжелика","Аделина","Влада","Фаина","Нонна","Снежана","Серафима","Лилия","Диана","Юлиана","Маргарита","Ника","Римма","Лолита","Эльвира","Эмилия","Лаура","Аврора","Инга","Олеся","Ирма","Офелия","Белла","Клара","Эвелина","Надя","Милана","Регина","Таисия","Гюзель","Сания","Софья","Виола","Арина","Варя","Виталина",],
+      unisex: ["Саша", "Женя", "Валера", "Миша", "Лёша", "Ника", "Алёша", "Нови","Саша","Женя","Валя","Лёша","Коля","Ваня","Юра","Дана","Лёва","Рома","Толик","Ника","Ари","Ярос","Макс","Тоня","Вита","Соня","Ким","Ник","Феликс","Ли","Ренат","Альб","Шура","Мар","Арт","Ян","Васа","Адри","Слав","Дани","Кир","Нелл","Элли","Ариэль","Сам","Лика","Тома","Сева","Жан","Тима","Гера","Иси","Лаз","Мир","Ярик","Дан","Миша","Гриша","Паша","Рус","Нико","Анри","Тихо","Сав","Злат","Арион","Элви","Алви","Лео","Август","Фадей","Елис","Христ","Дори","Карл","Эрик","Жор","Никит","Яни","Вени","Сами","Данил","Руди","Авра","Лу","Вали","Габи","Стаси","Юли","Крис","Мари","Влад","Антон","Сай","Оскар","Тим","Лорен","Нильс","Элдар","Арий","Миро","Кир","Нови","Валера","Лев","Славик","Сева","Вита"
+]
+    };
+
+    const russianSurnames = ["Иванов", "Петров", "Смирнов", "Кузнецов", "Попов", "Соколов", "Лебедев", "Новиков", "Фёдоров","Иванов","Иванова","Петров","Петрова","Сидоров","Сидорова","Смирнов","Смирнова","Кузнецов","Кузнецова","Попов","Попова","Васильев","Васильева","Михайлов","Михайлова","Новиков","Новикова","Фёдоров","Фёдорова","Морозов","Морозова","Волков","Волкова","Алексеев","Алексеева","Лебедев","Лебедева","Семенов","Семенова","Егоров","Егорова","Павлов","Павлова","Козлов","Козлова","Степанов","Степанова","Николаев","Николаева","Орлов","Орлова","Андреев","Андреева","Макаров","Макарова","Захаров","Захарова","Зайцев","Зайцева","Соловьёв","Соловьёва","Борисов","Борисова","Яковлев","Яковлева","Григорьев","Григорьева","Романов","Романова","Воробьёв","Воробьёва","Сергеев","Сергеева","Крылов","Крылова","Карпов","Карпова","Афанасьев","Афанасьева","Власов","Власова","Мельников","Мельникова","Гаврилов","Гаврилова","Антонов","Антонова","Тихонов","Тихонова","Медведев","Медведева","Данилов","Данилова","Гусев","Гусева","Киселёв","Киселёва","Савельев","Савельева","Белоусов","Белоусова","Фролов","Фролова","Ершов","Ершова","Максимов","Максимова","Логинов","Логинова","Осипов","Осипова","Комаров","Комарова","Коновалов","Коновалова","Давыдов","Давыдова","Голубев","Голубева","Огородников","Огородникова","Филиппов","Филиппова","Миронов","Миронова","Федотов","Федотова","Щербаков","Щербакова","Никитин","Никитина","Дмитриев","Дмитриева","Марков","Маркова","Александров","Александрова","Матвеев","Матвеева","Титов","Титова","Калинин","Калинина","Герасимов","Герасимова","Пономарёв","Пономарёва","Голованов","Голованова","Кудрявцев","Кудрявцева","Баранов","Баранова","Жуков","Жукова","Никонов","Никонова","Белоусов","Белоусова","Суханов","Суханова","Миронов","Миронова","Шестаков","Шестакова","Фомин","Фомина","Фадеев","Фадеева","Костин","Костина","Сорокин","Сорокина","Щукин","Щукина","Блинов","Блинова","Воронов","Воронова","Емельянов","Емельянова","Мартынов","Мартынова","Денисов","Денисова","Зыков","Зыкова","Третьяков","Третьякова"];
+
+    genderBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        genderBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedGender = btn.getAttribute("data-gender");
+      });
+    });
+
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      const nama = document.getElementById("nama").value.trim();
+      const hasilEl = document.getElementById("hasil");
+      const copyBtn = document.getElementById("copyBtn");
+      const generateBtn = document.getElementById("generateBtn");
+
+      if (!nama) {
+        hasilEl.textContent = "Hasil: Silakan isi nama dulu!";
+        return;
+      }
+
+      if (!selectedGender) {
+        hasilEl.textContent = "Hasil: Pilih gender dulu!";
+        return;
+      }
+
+      // pilih nama depan Rusia
+      const firstNameList = russianNames[selectedGender];
+      const firstName = firstNameList[Math.floor(Math.random() * firstNameList.length)];
+
+      // pilih marga Rusia
+      const surname = russianSurnames[Math.floor(Math.random() * russianSurnames.length)];
+
+      const fullName = firstName + " " + surname;
+
+      hasilEl.textContent = "Hasil: " + fullName;
+      copyBtn.style.display = "inline-block";
+      copyBtn.setAttribute("data-name", fullName);
+
+      // disable tombol setelah dipakai sekali
+      generateBtn.disabled = true;
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const nameToCopy = document.getElementById("copyBtn").getAttribute("data-name");
+      navigator.clipboard.writeText(nameToCopy).then(() => {
+        alert("Nama berhasil disalin: " + nameToCopy);
+      });
+    });
+  </script>
+</body>
+</html>
